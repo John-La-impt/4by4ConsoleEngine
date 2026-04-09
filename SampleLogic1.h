@@ -15,6 +15,7 @@ class SampleLogic1 : public GameLogic {
 	private:
 		std::wstring flower;
 		std::wstring walk[2];
+		bool collisionMask[10] = { false, false, false, false, false, false, false, false, false, true };
 		int walkFrame = 0;
 		bool touchFlower(int nRotation, int nPosX, int nPosY, int pFieldWidth, int pFieldHeight, std::wstring* pPlayer, unsigned char** pField);
 };

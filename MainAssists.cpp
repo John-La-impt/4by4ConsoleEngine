@@ -58,7 +58,7 @@ int rotateIndex(int px, int py, int* r) {
 
 
 /// added: collision checking -----------------------------------------------
-bool doesPieceFit(int nRotation, int nPosX, int nPosY, int pFieldWidth, int pFieldHeight, std::wstring* pPlayer, unsigned char** pField) {
+bool doesPieceFit(int nRotation, int nPosX, int nPosY, int pFieldWidth, int pFieldHeight, std::wstring* pPlayer, unsigned char** pField, bool collisionMask[10]) {
     // loop through the piece grid
     for (int py = 0; py < 4; py++)
         for (int px = 0; px < 4; px++) {
@@ -72,8 +72,12 @@ bool doesPieceFit(int nRotation, int nPosX, int nPosY, int pFieldWidth, int pFie
 
             if (nPosX + px >= 0 && nPosX + px < pFieldWidth) {
                 if (nPosY + py >= 0 && nPosY + py < pFieldHeight) {
-                    if ((*pPlayer)[pi] == L'X' && ((*pField)[fi] == 9)) { // should be != 0 -- figure smthg out
-                        return false; // fail
+                    for (int i = 0; i < 10; i++) {
+                        if (collisionMask[i]) {
+                            if ((*pPlayer)[pi] == L'X' && ((*pField)[fi] == i)) { // should be != 0 -- figure smthg out
+                                return false; // fail
+                            }
+                        }
                     }
                 }
             }
@@ -81,3 +85,8 @@ bool doesPieceFit(int nRotation, int nPosX, int nPosY, int pFieldWidth, int pFie
     return true;
 }
 /// ---------------------------------------------------------------------------------------------------
+/*
+    field value 0 means nothing 
+    for tetris game we want collision with everything
+    for flower game we want collision with 9 only
+*/

@@ -1,6 +1,2 @@
-﻿  GameLogic.cpp
-  Main.cpp
-  MainAssists.cpp
-  SampleLogic1.cpp
-  Generating Code...
+﻿  Main.cpp
   TetrisEngine.vcxproj -> D:\PROJECTS\CppProjects\4by4ConsoleEngine\x64\Debug\TetrisEngine.exe

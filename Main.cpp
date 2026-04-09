@@ -41,7 +41,7 @@ int main() {
     /// -----------------------------------------------------------------------------------------------
 
     /// ************************ init (additional) game functionalities *******************************************************************************************************
-    GameLogic* gameLogic = new SampleLogic1(&pField, &pFieldHeight, &pFieldWidth, &pPlayer, &pPlayerChar, &pCurrentX, &pCurrentY, &pScore, inputArray);
+    GameLogic* gameLogic = new GameLogic(&pField, &pFieldHeight, &pFieldWidth, &pPlayer, &pPlayerChar, &pCurrentX, &pCurrentY, &pScore, inputArray);
     /// ***********************************************************************************************************************************************************
 
     /// game loop -----------------------------------------------------------------------------------

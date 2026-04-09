@@ -12,7 +12,7 @@
 
 void getCurrentInputs(bool* inputArray);
 int rotateIndex(int px, int py, int* r);
-bool doesPieceFit(int nRotation, int nPosX, int nPosY, int pFieldWidth, int pFieldHeight, std::wstring* pPlayer, unsigned char** pField);
+bool doesPieceFit(int nRotation, int nPosX, int nPosY, int pFieldWidth, int pFieldHeight, std::wstring* pPlayer, unsigned char** pField, bool collisionMask[10]);
 
 
 #endif

@@ -126,24 +126,24 @@ void GameLogic::gameLogic(bool* gameOverFlag) {
 
     // inputs handling
     getCurrentInputs(inputArray);
-    if (inputArray[0] && doesPieceFit(pCurrentRotation, *pCurrentX - 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
+    if (inputArray[0] && doesPieceFit(pCurrentRotation, *pCurrentX - 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask)) {
         *pCurrentX = *pCurrentX - 1;
     }
-    if (inputArray[1] && doesPieceFit(pCurrentRotation, *pCurrentX + 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
+    if (inputArray[1] && doesPieceFit(pCurrentRotation, *pCurrentX + 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask)) {
         *pCurrentX = *pCurrentX + 1;
     }
-    if (inputArray[3] && doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY + 1, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
+    if (inputArray[3] && doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY + 1, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask)) {
         *pCurrentY = *pCurrentY + 1;
     }
     if (inputArray[5]) {
-        pCurrentRotation += (bRotateHoldR && doesPieceFit(pCurrentRotation + 1, *pCurrentX, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField)) ? 1 : 0;
+        pCurrentRotation += (bRotateHoldR && doesPieceFit(pCurrentRotation + 1, *pCurrentX, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask)) ? 1 : 0;
         bRotateHoldR = false;
     }
     else {
         bRotateHoldR = true;
     }
     if (inputArray[4]) {
-        pCurrentRotation += (bRotateHoldL && doesPieceFit(pCurrentRotation - 1, *pCurrentX, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField)) ? -1 : 0;
+        pCurrentRotation += (bRotateHoldL && doesPieceFit(pCurrentRotation - 1, *pCurrentX, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask)) ? -1 : 0;
         bRotateHoldL = false;
     }
     else {
@@ -156,7 +156,7 @@ void GameLogic::gameLogic(bool* gameOverFlag) {
     if (bForceDown) {
         nSpeedCounter = 0;
 
-        if (doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY + 1, *pFieldWidth, *pFieldHeight, pPlayer, pField))
+        if (doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY + 1, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask))
             (*pCurrentY)++;
         // if the piece fit then keep moving it down
         else { // if it does not fit
@@ -204,7 +204,7 @@ void GameLogic::gameLogic(bool* gameOverFlag) {
             *pPlayer = tetromino[nCurrentPiece];
 
             // if does not fit
-            *gameOverFlag = !doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField);
+            *gameOverFlag = !doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask);
         }
     }
     /// end of game logic --------------------------------------------------------------------------------------------------------------

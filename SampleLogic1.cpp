@@ -108,28 +108,28 @@ void SampleLogic1::gameLogic(bool* gameOverFlag) {
     // inputs handling
     getCurrentInputs(inputArray);
     bool walked = false;
-    if (inputArray[0] && doesPieceFit(pCurrentRotation, *pCurrentX - 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
+    if (inputArray[0] && doesPieceFit(pCurrentRotation, *pCurrentX - 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask)) {
         *pCurrentX = *pCurrentX - 1;
         walked = true;
         if (touchFlower(pCurrentRotation, *pCurrentX - 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
             *pScore += 25;
         }
     }
-    if (inputArray[1] && doesPieceFit(pCurrentRotation, *pCurrentX + 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
+    if (inputArray[1] && doesPieceFit(pCurrentRotation, *pCurrentX + 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask)) {
         *pCurrentX = *pCurrentX + 1;
         walked = true;
         if (touchFlower(pCurrentRotation, *pCurrentX + 1, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
             *pScore += 25;
         }
     }
-    if (inputArray[2] && doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY - 1, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
+    if (inputArray[2] && doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY - 1, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask)) {
         *pCurrentY = *pCurrentY - 1;
         walked = true;
         if (touchFlower(pCurrentRotation, *pCurrentX, *pCurrentY - 1, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
             *pScore += 25;
         }
     }
-    if (inputArray[3] && doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY + 1, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
+    if (inputArray[3] && doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY + 1, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask)) {
         *pCurrentY = *pCurrentY + 1;
         walked = true;
         if (touchFlower(pCurrentRotation, *pCurrentX, *pCurrentY + 1, *pFieldWidth, *pFieldHeight, pPlayer, pField)) {
