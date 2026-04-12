@@ -45,6 +45,7 @@ class GameLogic {
         std::vector<int> vLines;
         std::wstring tetromino[7];
         bool collisionMask[10] = { false, true, true, true, true, true, true, true, true, true };
+        std::wstring pPlayerChars = L"UZSTJLO";
         /// addditional functions should be changed, as these are not inherited -------------------------------------------------------------------
         void rotateObj(std::wstring& objGrid, int* rotateDeg);
         /// ------------------------------------------------------------------------------------------------------------------------------------------

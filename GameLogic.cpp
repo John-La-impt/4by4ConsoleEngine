@@ -69,6 +69,7 @@ void GameLogic::gameInit() {
     *pCurrentX = *pFieldWidth / 2;
     *pCurrentY = 0;
     *pPlayer = tetromino[nCurrentPiece];
+    *pPlayerChar = pPlayerChars[nCurrentPiece];
     /// ----------------------------------------------------------------------------------------------------------------------------------
     /*initted = true;*/
 }
@@ -165,8 +166,9 @@ void GameLogic::gameLogic(bool* gameOverFlag) {
             for (int py = 0; py < 4; py++) {
                 for (int px = 0; px < 4; px++) {
                     if ((*pPlayer)[indexProgress] == L'X') {
-                        (*pField)[(*pCurrentY + py) * (*pFieldWidth) + (*pCurrentX + px)] = nCurrentPiece + 1;
+                        //(*pField)[(*pCurrentY + py) * (*pFieldWidth) + (*pCurrentX + px)] = nCurrentPiece + 1;
                         // set the index of the field to value of piece + 1 -> this matters on line designated **
+                        (*pField)[(*pCurrentY + py) * (*pFieldWidth) + (*pCurrentX + px)] = 7;
                     }
                     indexProgress++;
                 }
@@ -202,6 +204,8 @@ void GameLogic::gameLogic(bool* gameOverFlag) {
             pCurrentRotation = 0;
             nCurrentPiece = rand() % 7;
             *pPlayer = tetromino[nCurrentPiece];
+            *pPlayerChar = pPlayerChars[nCurrentPiece];
+            //std::cout << "got this: " << *pPlayerChar << std::endl;
 
             // if does not fit
             *gameOverFlag = !doesPieceFit(pCurrentRotation, *pCurrentX, *pCurrentY, *pFieldWidth, *pFieldHeight, pPlayer, pField, collisionMask);

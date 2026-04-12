@@ -64,7 +64,8 @@ int main() {
         for (int py = 0; py < 4; py++) {
             for (int px = 0; px < 4; px++) {
                 if (pPlayer[indexProgress] != L'.') {
-                    screen[(pCurrentY + py + 2) * nScreenWidth + (pCurrentX + px + 2)] = L'U';
+                    //screen[(pCurrentY + py + 2) * nScreenWidth + (pCurrentX + px + 2)] = L'U';
+                    screen[(pCurrentY + py + 2) * nScreenWidth + (pCurrentX + px + 2)] = pPlayerChar;
                 }
                 indexProgress++;
             }

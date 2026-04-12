@@ -82,17 +82,17 @@ bool SampleLogic1::touchFlower(int nRotation, int nPosX, int nPosY, int pFieldWi
                         // so start top left
                         int yHit = (nPosY + py) - 1;
                         int xHit = (nPosX + px) - 1;
+                        int xCurrent = 0;
+                        int yCurrent = 0;
                         //int fHit = yHit * pFieldWidth + xHit;
                         (*pField)[fi] = 0;
                         for (int yH = 0; yH < 3; yH++) {
                             for (int xH = 0; xH < 3; xH++) {
-                                yHit = yHit + yH;
-                                xHit = xHit + xH;
-                                (*pField)[yHit * pFieldWidth + xHit] = 0;
+                                yCurrent = yHit + yH;
+                                xCurrent = xHit + xH;
+                                (*pField)[yCurrent * pFieldWidth + xCurrent] = 0;
                             }
-                            xHit = (nPosX + px) - 1;
                         }
-
                         return true; // about to touch flower
                     }
                 }
